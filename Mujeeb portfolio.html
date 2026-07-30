@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #a78bfa, #06b6d4, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content .role {
+            font-size: 24px;
+            color: #a78bfa;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero-content .summary {
+            font-size: 16px;
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .hero-photo {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #a78bfa;
+            box-shadow: 0 20px 60px rgba(167, 139, 250, 0.3);
+            background: rgba(167, 139, 250, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            font-size: 80px;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #a78bfa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #233915;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            background: #a78bfa;
+            color: #0f172a;
+            transform: translateY(-5px);
+        }
+
+        /* ROLE SELECTOR */
+        .role-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 60px 0 40px 0;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .role-btn {
+            padding: 12px 28px;
+            border: 2px solid;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: inherit;
+        }
+
+        .role-btn.aiml {
+            border-color: #a78bfa;
+            color: #a78bfa;
+        }
+
+        .role-btn.aiml.active {
+            background: #a78bfa;
+            color: #0f172a;
+            box-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+        }
+
+        .role-btn.data {
+            border-color: #06b6d4;
+            color: #06b6d4;
+        }
+
+        .role-btn.data.active {
+            background: #06b6d4;
+            color: #0f172a;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+        }
+
+        .role-btn.web {
+            border-color: #f97316;
+            color: #f97316;
+        }
+
+        .role-btn.web.active {
+            background: #f97316;
+            color: #0f172a;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+        }
+
+        .role-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            padding-top: 60px;
+            position: relative;
+        }
+
+        h2:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #a78bfa, transparent);
+            border-radius: 2px;
+        }
+
+        /* SKILLS SECTION */
+        .skills-section {
+            margin-bottom: 80px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            transition: height 0.3s ease;
+            z-index: -1;
+        }
+
+        .skill-card:hover::before {
+            height: 100%;
+        }
+
+        .skill-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .skill-level {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(100, 116, 139, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            animation: fillBar 1s ease forwards;
+        }
+
+        @keyframes fillBar {
+            from { width: 0; }
+        }
+
+        .aiml .skill-card {
+            color: #c4b5fd;
+            border-color: rgba(167, 139, 250, 0.3);
+        }
+
+        .aiml .skill-card::before {
+            background: rgba(167, 139, 250, 0.1);
+        }
+
+        .aiml .skill-card:hover {
+            border-color: #a78bfa;
+            transform: translateY(-5px);
+        }
+
+        .aiml .skill-bar-fill {
+            background: #a78bfa;
+        }
+
+        .data .skill-card {
+            color: #67e8f9;
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        .data .skill-card::before {
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .data .skill-card:hover {
+            border-color: #06b6d4;
+            transform: translateY(-5px);
+        }
+
+        .data .skill-bar-fill {
+            background: #06b6d4;
+        }
+
+        .web .skill-card {
+            color: #fed7aa;
+            border-color: rgba(249, 115, 22, 0.3);
+        }
+
+        .web .skill-card::before {
+            background: rgba(249, 115, 22, 0.1);
+        }
+
+        .web .skill-card:hover {
+            border-color: #f97316;
+            transform: translateY(-5px);
+        }
+
+        .web .skill-bar-fill {
+            background: #f97316;
+        }
+
+        /* PROJECTS SECTION */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            border-radius: 12px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: currentColor;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card.aiml {
+            border-color: rgba(167, 139, 250, 0.3);
+        }
+
+        .project-card.aiml:hover {
+            border-color: #a78bfa;
+            box-shadow: 0 20px 40px rgba(167, 139, 250, 0.1);
+        }
+
+        .project-card.data {
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        .project-card.data:hover {
+            border-color: #06b6d4;
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.1);
+        }
+
+        .project-card.web {
+            border-color: rgba(249, 115, 22, 0.3);
+        }
+
+        .project-card.web:hover {
+            border-color: #f97316;
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.1);
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 15px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .project-link {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .aiml .tech-tag {
+            background: rgba(167, 139, 250, 0.15);
+            color: #c4b5fd;
+        }
+
+        .data .tech-tag {
+            background: rgba(6, 182, 212, 0.15);
+            color: #67e8f9;
+        }
+
+        .web .tech-tag {
+            background: rgba(249, 115, 22, 0.15);
+            color: #fed7aa;
+        }
+
+        /* EXPERIENCE SECTION */
+        .experience-section {
+            margin-bottom: 80px;
+        }
+
+        .experience-timeline {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #a78bfa, #06b6d4, #f97316);
+        }
+
+        .experience-item {
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: slideIn 0.6s ease forwards;
+        }
+
+        .experience-item:nth-child(1) { animation-delay: 0.1s; }
+        .experience-item:nth-child(2) { animation-delay: 0.2s; }
+        .experience-item:nth-child(3) { animation-delay: 0.3s; }
+        .experience-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .experience-item:nth-child(odd) {
+            margin-left: 0;
+            margin-right: auto;
+            width: 48%;
+            text-align: right;
+            padding-right: 50px;
+        }
+
+        .experience-item:nth-child(even) {
+            margin-left: auto;
+            margin-right: 0;
+            width: 48%;
+            text-align: left;
+            padding-left: 50px;
+            animation-direction: reverse;
+        }
+
+        .experience-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #0f172a;
+            border: 3px solid #a78bfa;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            z-index: 10;
+        }
+
+        .experience-item:nth-child(even) .experience-dot {
+            border-color: #06b6d4;
+        }
+
+        .experience-item:nth-child(4n+3) .experience-dot {
+            border-color: #f97316;
+        }
+
+        .experience-content {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .experience-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .experience-company {
+            font-size: 16px;
+            color: #a78bfa;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .experience-date {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        .experience-desc {
+            font-size: 15px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* CERTIFICATIONS SECTION */
+        .certifications-section {
+            margin-bottom: 80px;
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .certification-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certification-card::before {
+            content: '★';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.05;
+            top: -30px;
+            right: -30px;
+            transition: all 0.3s ease;
+        }
+
+        .certification-card:hover::before {
+            opacity: 0.15;
+            transform: rotate(20deg);
+        }
+
+        .certification-card:hover {
+            transform: translateY(-8px);
+            border-color: currentColor;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .certification-badge {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .certification-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .certification-issuer {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .certification-date {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .certification-card.aiml {
+            border-color: rgba(167, 139, 250, 0.3);
+            color: #c4b5fd;
+        }
+
+        .certification-card.aiml:hover {
+            border-color: #a78bfa;
+            box-shadow: 0 20px 40px rgba(167, 139, 250, 0.1);
+        }
+
+        .certification-card.data {
+            border-color: rgba(6, 182, 212, 0.3);
+            color: #67e8f9;
+        }
+
+        .certification-card.data:hover {
+            border-color: #06b6d4;
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.1);
+        }
+
+        .certification-card.web {
+            border-color: rgba(249, 115, 22, 0.3);
+            color: #fed7aa;
+        }
+
+        .certification-card.web:hover {
+            border-color: #f97316;
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.1);
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border-radius: 16px;
+            margin-bottom: 60px;
+        }
+
+        .cta-section h2 {
+            padding-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .cta-section h2:before {
+            display: none;
+        }
+
+        .cta-desc {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn.primary {
+            background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 100%);
+            color: #0f172a;
+        }
+
+        .cta-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(167, 139, 250, 0.3);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 2px solid #cbd5e1;
+            color: #f1f5f9;
+        }
+
+        .cta-btn.secondary:hover {
+            border-color: #f1f5f9;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(100, 116, 139, 0.2);
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .content {
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .experience-timeline::before {
+                left: 30px;
+            }
+
+            .experience-item:nth-child(odd),
+            .experience-item:nth-child(even) {
+                width: 100%;
+                padding-left: 80px;
+                padding-right: 0;
+                text-align: left;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .experience-item:nth-child(even) {
+                padding-left: 80px;
+            }
+
+            .experience-dot {
+                left: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                padding: 40px 0;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .photo-frame {
+                width: 250px;
+                height: 250px;
+            }
+
+            #canvas-container {
+                height: 300px;
+            }
+
+            .role-selector {
+                gap: 10px;
+            }
+
+            .role-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-btn {
+                width: 100%;
+            }
+
+            .experience-item:nth-child(odd),
+            .experience-item:nth-child(even) {
+                padding-left: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <header class="hero-section container">
+        <div class="hero-content">
+            <h1>Mujeeb Aafaq P</h1>
+            <div class="role">Full-Stack Developer & AI Enthusiast</div>
+            <p class="summary">
+                Passionate about building intelligent systems and scalable applications. With 1 year of experience in AI/ML, Data Analysis, and Web Development, I help businesses transform data into actionable insights and create seamless digital experiences.
+            </p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/mujeeb-aafaq-955330305/" target="_blank" title="LinkedIn">in</a>
+                <a href="https://github.com/mujeeb-and-javascript/MujeebAnalyser" target="_blank" title="GitHub">gh</a>
+                <a href="mailto:mujeebaafaq06@gmail.com" title="Email">✉</a>
+                <a href="https://www.naukri.com/mnjuser/profile" target="_blank" title="Naukri">Ni</a>
+            </div>
+        </div>
+        <div class="hero-photo">
+            <div class="photo-frame">
+                <div class="photo-placeholder"></div>
+                <img src="Muj.jpeg" alt="Mujeeb Aafaq"> 
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ROLE SELECTOR -->
+        <div class="role-selector">
+            <button class="role-btn aiml active" data-role="aiml">AI/ML Engineer</button>
+            <button class="role-btn data" data-role="data">Data Analyst</button>
+            <button class="role-btn web" data-role="web">Web Developer</button>
+        </div>
+
+        <!-- 3D CANVAS -->
+        <div id="canvas-container"></div>
+        <div class="content aiml active">
+            <!-- SKILLS -->
+            <div class="skills-section">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-name">Python</div>
+                        <div class="skill-level">Expert</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">TensorFlow</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">PyTorch</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">Deep Learning</div>
+                        <div class="skill-level">Expert</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">NLP</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">Computer Vision</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 87%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECTS -->
+            <div>
+                <h2>Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card aiml">
+                        <div class="project-title">Neural Network from Scratch</div>
+                        <div class="project-desc">Built a deep learning model for image classification achieving 95%+ accuracy on MNIST dataset with custom optimization algorithms.</div>
+                        <div class="project-link">github.com/yourname/neural-network</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">NumPy</span>
+                            <span class="tech-tag">TensorFlow</span>
+                        </div>
+                    </div>
+                    <div class="project-card aiml">
+                        <div class="project-title">NLP Chatbot</div>
+                        <div class="project-desc">Developed a transformer-based conversational AI with multi-language support, context awareness, and 40% faster inference.</div>
+                        <div class="project-link">github.com/yourname/nlp-chatbot</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">PyTorch</span>
+                            <span class="tech-tag">Hugging Face</span>
+                            <span class="tech-tag">BERT</span>
+                        </div>
+                    </div>
+                    <div class="project-card aiml">
+                        <div class="project-title">Computer Vision Pipeline</div>
+                        <div class="project-desc">Created a real-time object detection system for video streams achieving 30 FPS with YOLO v8 implementation.</div>
+                        <div class="project-link">github.com/yourname/cv-pipeline</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">YOLO</span>
+                            <span class="tech-tag">PyTorch</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div class="experience-section">
+                <h2>Experience</h2>
+                <div class="experience-timeline">
+                    <div class="experience-item">
+                        <div class="experience-dot"></div>
+                        <div class="experience-content">
+                            <div class="experience-title">Senior ML Engineer</div>
+                            <div class="experience-company">Tech Corp Inc.</div>
+                            <div class="experience-date">Jan 2022 - Present</div>
+                            <div class="experience-desc">Led development of production ML systems, mentored junior engineers, and improved model accuracy by 23%.</div>
+                        </div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-dot"></div>
+                        <div class="experience-content">
+                            <div class="experience-title">ML Engineer</div>
+                            <div class="experience-company">Data Solutions Ltd.</div>
+                            <div class="experience-date">Jun 2020 - Dec 2021</div>
+                            <div class="experience-desc">Built and deployed multiple deep learning models, worked with large datasets, and implemented CI/CD pipelines.</div>
+                        </div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-dot"></div>
+                        <div class="experience-content">
+                            <div class="experience-title">Junior Data Scientist</div>
+                            <div class="experience-company">Analytics Startup</div>
+                            <div class="experience-date">Jan 2020 - May 2020</div>
+                            <div class="experience-desc">Developed data pipelines, created visualizations, and contributed to predictive modeling projects.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CERTIFICATIONS -->
+            <div class="certifications-section">
+                <h2>Certifications</h2>
+                <div class="certifications-grid">
+                    <div class="certification-card aiml">
+                        <div class="certification-badge">🏆</div>
+                        <div class="certification-name">TensorFlow Developer</div>
+                        <div class="certification-issuer">Google</div>
+                        <div class="certification-date">Dec 2023</div>
+                    </div>
+                    <div class="certification-card aiml">
+                        <div class="certification-badge">📜</div>
+                        <div class="certification-name">Deep Learning Specialization</div>
+                        <div class="certification-issuer">Coursera</div>
+                        <div class="certification-date">Aug 2023</div>
+                    </div>
+                    <div class="certification-card aiml">
+                        <div class="certification-badge">🎓</div>
+                        <div class="certification-name">Machine Learning with Python</div>
+                        <div class="certification-issuer">IBM</div>
+                        <div class="certification-date">Mar 2023</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== DATA ANALYST CONTENT ==================== -->
+        <div class="content data">
+            <!-- SKILLS -->
+            <div class="skills-section">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-name">SQL</div>
+                        <div class="skill-level">Expert</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 96%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">Python</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">Tableau</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">Power BI</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 87%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">Data Warehousing</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">Statistics</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 84%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECTS -->
+            <div>
+                <h2>Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card data">
+                        <div class="project-title">Data Pipeline Architecture</div>
+                        <div class="project-desc">Designed and implemented ETL system processing 10M+ records daily with 99.9% uptime and automated quality checks.</div>
+                        <div class="project-link">github.com/yourname/data-pipeline</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Spark</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                    <div class="project-card data">
+                        <div class="project-title">Analytics Dashboard</div>
+                        <div class="project-desc">Built interactive BI dashboards for C-level executives with real-time data updates and comprehensive KPI tracking.</div>
+                        <div class="project-link">github.com/yourname/analytics-dash</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Tableau</span>
+                            <span class="tech-tag">SQL</span>
+                            <span class="tech-tag">Looker</span>
+                        </div>
+                    </div>
+                    <div class="project-card data">
+                        <div class="project-title">Statistical Analysis Suite</div>
+                        <div class="project-desc">Developed A/B testing framework reducing model inference latency by 40% while maintaining accuracy metrics.</div>
+                        <div class="project-link">github.com/yourname/stat-analysis</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Statistics</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">R</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div class="experience-section">
+                <h2>Experience</h2>
+                <div class="experience-timeline">
+                    <div class="experience-item">
+                        <div class="experience-dot"></div>
+                        <div class="experience-content">
+                            <div class="experience-title">Senior Data Analyst</div>
+                            <div class="experience-company">Analytics Pro Inc.</div>
+                            <div class="experience-date">Feb 2021 - Present</div>
+                            <div class="experience-desc">Led data strategy initiatives, managed reporting infrastructure, and drove 15% efficiency improvement.</div>
+                        </div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-dot"></div>
+                        <div class="experience-content">
+                            <div class="experience-title">Data Analyst</div>
+                            <div class="experience-company">Business Intelligence Ltd.</div>
+                            <div class="experience-date">Jul 2019 - Jan 2021</div>
+                            <div class="experience-desc">Created dashboards, performed statistical analysis, and provided actionable insights to stakeholders.</div>
+                        </div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-dot"></div>
+                        <div class="experience-content">
+                            <div class="experience-title">Junior Analyst</div>
+                            <div class="experience-company">Data Solutions Ltd.</div>
+                            <div class="experience-date">Jan 2019 - Jun 2019</div>
+                            <div class="experience-desc">Supported data collection, cleaning, and basic analysis for various business departments.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CERTIFICATIONS -->
+            <div class="certifications-section">
+                <h2>Certifications</h2>
+                <div class="certifications-grid">
+                    <div class="certification-card data">
+                        <div class="certification-badge">🏆</div>
+                        <div class="certification-name">Google Data Analytics</div>
+                        <div class="certification-issuer">Google</div>
+                        <div class="certification-date">Nov 2023</div>
+                    </div>
+                    <div class="certification-card data">
+                        <div class="certification-badge">📊</div>
+                        <div class="certification-name">Tableau Desktop Specialist</div>
+                        <div class="certification-issuer">Tableau</div>
+                        <div class="certification-date">Sep 2023</div>
+                    </div>
+                    <div class="certification-card data">
+                        <div class="certification-badge">📈</div>
+                        <div class="certification-name">Advanced SQL for Analytics</div>
+                        <div class="certification-issuer">DataCamp</div>
+                        <div class="certification-date">May 2023</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== WEB DEVELOPER CONTENT ==================== -->
+        <div class="content web">
+            <!-- SKILLS -->
+            <div class="skills-section">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-name">React</div>
+                        <div class="skill-level">Expert</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 94%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">JavaScript</div>
+                        <div class="skill-level">Expert</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 96%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">Node.js</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">TypeScript</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">Tailwind CSS</div>
+                        <div class="skill-level">Expert</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-name">REST APIs</div>
+                        <div class="skill-level">Advanced</div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" style="width: 89%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECTS -->
+            <div>
+                <h2>Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card web">
+                        <div class="project-title">E-Commerce Platform</div>
+                        <div class="project-desc">Full-stack web application with Stripe payment integration, serving 10K+ monthly transactions with 99.8% uptime.</div>
+                        <div class="project-link">github.com/yourname/ecommerce</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="project-card web">
+                        <div class="project-title">Real-time Collaboration</div>
+                        <div class="project-desc">Live editing platform with WebSocket support enabling simultaneous multi-user editing and presence awareness.</div>
+                        <div class="project-link">github.com/yourname/collab-app</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">WebSocket</span>
+                            <span class="tech-tag">Express</span>
+                        </div>
+                    </div>
+                    <div class="project-card web">
+                        <div class="project-title">Mobile-First Dashboard</div>
+                        <div class="project-desc">Responsive analytics dashboard serving 5K+ daily active users across desktop, tablet, and mobile devices.</div>
+                        <div class="project-link">github.com/yourname/dashboard</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Tailwind CSS</span>
+                            <span class="tech-tag">REST API</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div class="experience-section">
+                <h2>Experience</h2>
+                <div class="experience-timeline">
+                    <div class="experience-item">
+                        <div class="experience-dot"></div>
+                        <div class="experience-content">
+                            <div class="experience-title">Web developer</div>
+                            <div class="experience-company">Web Innovations Ltd.</div>
+                            <div class="experience-date">Mar 2021 - Present</div>
+                            <div class="experience-desc">Led frontend architecture decisions, mentored developers, and improved performance metrics by 35%.</div>
+                        </div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-dot"></div>
+                        <div class="experience-content">
+                            <div class="experience-title">Full-Stack Developer</div>
+                            <div class="experience-company">Tech Startup Co.</div>
+                            <div class="experience-date">Aug 2019 - Feb 2021</div>
+                            <div class="experience-desc">Built responsive web applications, managed databases, and deployed to production using modern tech stack.</div>
+                        </div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-dot"></div>
+                        <div class="experience-content">
+                            <div class="experience-title">Junior Web Developer</div>
+                            <div class="experience-company">Digital Agency Pro</div>
+                            <div class="experience-date">Jan 2019 - Jul 2019</div>
+                            <div class="experience-desc">Developed client websites, fixed bugs, and learned modern web development practices.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CERTIFICATIONS -->
+            <div class="certifications-section">
+                <h2>Certifications</h2>
+                <div class="certifications-grid">
+                    <div class="certification-card web">
+                        <div class="certification-badge">⚛️</div>
+                        <div class="certification-name">React Advanced</div>
+                        <div class="certification-issuer">Udacity</div>
+                        <div class="certification-date">Oct 2023</div>
+                    </div>
+                    <div class="certification-card web">
+                        <div class="certification-badge">🚀</div>
+                        <div class="certification-name">Full Stack Developer</div>
+                        <div class="certification-issuer">Codecademy</div>
+                        <div class="certification-date">Jul 2023</div>
+                    </div>
+                    <div class="certification-card web">
+                        <div class="certification-badge">🎯</div>
+                        <div class="certification-name">Web Performance Optimization</div>
+                        <div class="certification-issuer">Frontend Masters</div>
+                        <div class="certification-date">Apr 2023</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA SECTION -->
+        <div class="cta-section">
+            <h2>Let's Work Together</h2>
+            <p class="cta-desc">
+                Interested in collaborating or discussing opportunities? I'm always open to exciting projects, freelance work, and meaningful conversations about technology and innovation.
+            </p>
+            <div class="cta-buttons">
+                <button class="cta-btn primary">Get in Touch</button>
+                <button class="cta-btn secondary">Download Resume</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mujeeb Aafaq Name. All rights reserved. | Built with HTML5, CSS3, & Three.js</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Three.js Scene Setup
+        const canvasContainer = document.getElementById('canvas-container');
+        let scene, camera, renderer;
+        let currentGroup = null;
+
+        function initScene() {
+            const width = canvasContainer.clientWidth;
+            const height = canvasContainer.clientHeight;
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setClearColor(0x0f172a, 0.2);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            canvasContainer.appendChild(renderer.domElement);
+
+            camera.position.z = 5;
+
+            // Lighting
+            const light = new THREE.DirectionalLight(0xffffff, 0.8);
+            light.position.set(5, 5, 5);
+            scene.add(light);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+            // Initial scene
+            createNeuralNetwork();
+            animate();
+
+            // Handle resize
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function createNeuralNetwork() {
+            if (currentGroup) scene.remove(currentGroup);
+            currentGroup = new THREE.Group();
+            const nodePositions = [];
+
+            for (let i = 0; i < 8; i++) {
+                const x = (Math.random() - 0.5) * 4;
+                const y = (Math.random() - 0.5) * 4;
+                const z = (Math.random() - 0.5) * 2;
+                nodePositions.push({ x, y, z });
+
+                const geometry = new THREE.SphereGeometry(0.12, 32, 32);
+                const material = new THREE.MeshPhongMaterial({ color: 0xa78bfa });
+                const sphere = new THREE.Mesh(geometry, material);
+                sphere.position.set(x, y, z);
+                currentGroup.add(sphere);
+            }
+
+            // Draw connections
+            const lineMaterial = new THREE.LineBasicMaterial({ color: 0x7c3aed, linewidth: 1.5 });
+            for (let i = 0; i < nodePositions.length - 1; i++) {
+                for (let j = i + 1; j < Math.min(i + 3, nodePositions.length); j++) {
+                    const points = [
+                        new THREE.Vector3(nodePositions[i].x, nodePositions[i].y, nodePositions[i].z),
+                        new THREE.Vector3(nodePositions[j].x, nodePositions[j].y, nodePositions[j].z)
+                    ];
+                    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+                    const line = new THREE.Line(geometry, lineMaterial);
+                    currentGroup.add(line);
+                }
+            }
+
+            currentGroup.userData = { type: 'network', nodePositions };
+            scene.add(currentGroup);
+        }
+
+        function createDataViz() {
+            if (currentGroup) scene.remove(currentGroup);
+            currentGroup = new THREE.Group();
+
+            for (let i = 0; i < 6; i++) {
+                const height = Math.random() * 2 + 0.5;
+                const geometry = new THREE.BoxGeometry(0.35, height, 0.35);
+                const material = new THREE.MeshPhongMaterial({ color: 0x06b6d4 });
+                const bar = new THREE.Mesh(geometry, material);
+                bar.position.set((i - 2.5) * 0.8, height / 2 - 1, 0);
+                bar.userData = { targetHeight: height, initialHeight: height };
+                currentGroup.add(bar);
+            }
+
+            currentGroup.userData = { type: 'data' };
+            scene.add(currentGroup);
+        }
+
+        function createWebGeometry() {
+            if (currentGroup) scene.remove(currentGroup);
+            currentGroup = new THREE.Group();
+
+            const geometry1 = new THREE.IcosahedronGeometry(0.8, 4);
+            const geometry2 = new THREE.OctahedronGeometry(0.6, 2);
+            const geometry3 = new THREE.TetrahedronGeometry(0.5, 0);
+
+            const material1 = new THREE.MeshPhongMaterial({ color: 0xf97316 });
+            const material2 = new THREE.MeshPhongMaterial({ color: 0xfbbf24 });
+            const material3 = new THREE.MeshPhongMaterial({ color: 0xfca5a5 });
+
+            const mesh1 = new THREE.Mesh(geometry1, material1);
+            const mesh2 = new THREE.Mesh(geometry2, material2);
+            const mesh3 = new THREE.Mesh(geometry3, material3);
+
+            mesh1.position.set(-1.2, 0, 0);
+            mesh2.position.set(0, 1, 0);
+            mesh3.position.set(1.2, -0.5, 0);
+
+            currentGroup.add(mesh1, mesh2, mesh3);
+            currentGroup.userData = { type: 'web' };
+            scene.add(currentGroup);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (currentGroup) {
+                const type = currentGroup.userData.type;
+
+                if (type === 'network') {
+                    currentGroup.rotation.x += 0.003;
+                    currentGroup.rotation.y += 0.005;
+                    currentGroup.children.forEach((child, i) => {
+                        if (child.geometry && child.geometry.type === 'SphereGeometry') {
+                            child.position.y += Math.sin(Date.now() * 0.001 + i) * 0.008;
+                        }
+                    });
+                } else if (type === 'data') {
+                    currentGroup.rotation.y += 0.01;
+                    currentGroup.children.forEach((child, idx) => {
+                        if (child.geometry && child.geometry.type === 'BoxGeometry') {
+                            const targetHeight = child.userData.targetHeight;
+                            const newHeight = 0.7 + Math.sin(Date.now() * 0.002 + idx * 1.5) * 0.6;
+                            child.scale.y = newHeight / targetHeight;
+                        }
+                    });
+                } else if (type === 'web') {
+                    currentGroup.children.forEach((mesh, i) => {
+                        mesh.rotation.x += (0.003 + i * 0.001);
+                        mesh.rotation.y += (0.004 + i * 0.0015);
+                        mesh.rotation.z += (0.002 + i * 0.0008);
+                    });
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        function onWindowResize() {
+            if (!canvasContainer) return;
+            const width = canvasContainer.clientWidth;
+            const height = canvasContainer.clientHeight;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        }
+
+        // Role selector
+        document.querySelectorAll('.role-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+
+                const role = btn.dataset.role;
+                btn.classList.add('active');
+                document.querySelector(`.content.${role}`).classList.add('active');
+
+                if (role === 'aiml') {
+                    createNeuralNetwork();
+                } else if (role === 'data') {
+                    createDataViz();
+                } else if (role === 'web') {
+                    createWebGeometry();
+                }
+
+                // Scroll to top of content
+                document.querySelector('.skills-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // CTA buttons
+        document.querySelectorAll('.cta-btn.primary').forEach(btn => {
+            btn.addEventListener('click', () => {
+                window.location.href = 'mailto:your-email@gmail.com?subject=Let\'s%20Connect!';
+            });
+        });
+
+        document.querySelectorAll('.cta-btn.secondary').forEach(btn => {
+            btn.addEventListener('click', () => {
+                window.open('', '_blank');
+            });
+        });
+
+        // Initialize
+        window.addEventListener('load', initScene);
+    </script>
+</body>
+</html>
